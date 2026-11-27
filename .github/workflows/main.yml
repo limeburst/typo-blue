@@ -1,6 +1,6 @@
-# Builds typo-blue for every commit on main and pushes it to GHCR as
-# ghcr.io/yangnaru/typo-blue:git-<commit>-arm64, which is what a deploy has
-# the server pull.
+# Builds typo-blue for every commit on main: the image, pushed to GHCR as
+# ghcr.io/<this repository>:git-<commit>-arm64, and the native release (the
+# native job below), which the server runs.
 #
 # NEXT_PUBLIC_* are compiled into the client bundle, so they come from
 # repository variables that have to match the server's .env; a deploy refuses
@@ -73,3 +73,46 @@ jobs:
         cache-to:
           type=registry,ref=ghcr.io/${{ github.repository }}:build-cache-${{ steps.arch.outputs.arch }},mode=max
         provenance: false
+
+  # typo-blue as the server runs it, natively under launchd with node from
+  # mise (infra's apps/typo-blue): the release tarball
+  # (scripts/build-native.sh), built on GitHub's macOS runner, Apple Silicon
+  # like the server, for @node-rs/argon2, and smoke-tested against a
+  # throwaway PostgreSQL. A deploy waits for this job by name and downloads
+  # its artifact by name; renaming either breaks that. Not on the server's
+  # own runners: this repository is public, and those run only private ones.
+  native:
+    permissions:
+      contents: read
+    runs-on: macos-15
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+    # The pnpm package.json names (packageManager), as the Dockerfile has it.
+    - run: |
+        npm install --global corepack@latest
+        corepack enable pnpm
+        corepack install
+    - run: pnpm install --frozen-lockfile
+    - name: Build the release
+      env:
+        NEXT_PUBLIC_URL: ${{ vars.NEXT_PUBLIC_URL }}
+        NEXT_PUBLIC_DOMAIN: ${{ vars.NEXT_PUBLIC_DOMAIN }}
+        NEXT_PUBLIC_R2_PUBLIC_URL: ${{ vars.NEXT_PUBLIC_R2_PUBLIC_URL }}
+      run: scripts/build-native.sh "$RUNNER_TEMP/typo-blue.tar.gz"
+    # The major version the server runs.
+    - name: Smoke-test the release
+      run: |
+        brew install --quiet postgresql@18
+        TYPO_TEST_PG_BIN="$(brew --prefix postgresql@18)/bin" \
+          scripts/smoke-test-native.sh "$RUNNER_TEMP/typo-blue.tar.gz"
+    - uses: actions/upload-artifact@v4
+      with:
+        name: typo-blue-native
+        path: ${{ runner.temp }}/typo-blue.tar.gz
+        # Already compressed; a deploy takes a recent one.
+        compression-level: 0
+        retention-days: 14
+        if-no-files-found: error
