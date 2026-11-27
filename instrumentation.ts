@@ -30,7 +30,7 @@ export async function register() {
   });
 
   // The email worker shares the server's process rather than paying for a
-  // second Node.js in its own container. In development, run it with
+  // second Node.js process of its own. In development, run it with
   // `pnpm email-worker` when you want mail sent.
   if (
     process.env.NEXT_RUNTIME === "nodejs" &&

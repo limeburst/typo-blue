@@ -1,6 +1,6 @@
 // Applies drizzle/*.sql, as `drizzle-kit migrate` does, but with only
-// drizzle-orm and pg: the Dockerfile bundles this into one file, so the image
-// ships neither drizzle-kit nor pnpm. Both record migrations in the same
+// drizzle-orm and pg: scripts/build-native.sh bundles this into one file, so
+// the release ships neither drizzle-kit nor pnpm. Both record migrations in the same
 // drizzle.__drizzle_migrations table.
 
 import { drizzle } from "drizzle-orm/node-postgres";

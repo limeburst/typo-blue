@@ -343,7 +343,6 @@ npm start
 다음 플랫폼에 애플리케이션을 배포할 수 있습니다:
 - **Vercel** (Next.js 권장)
 - **Railway** (PostgreSQL 포함)
-- **Docker** (컨테이너화된 배포)
 - **VPS** (pm2 또는 유사 도구 사용)
 
 ## 환경 변수

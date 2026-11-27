@@ -1,10 +1,9 @@
-# Builds typo-blue for every commit on main: the image, pushed to GHCR as
-# ghcr.io/<this repository>:git-<commit>-arm64, and the native release (the
-# native job below), which the server runs.
+# Builds typo-blue's release for every commit on main (the native job below),
+# which the server runs.
 #
 # NEXT_PUBLIC_* are compiled into the client bundle, so they come from
 # repository variables that have to match the server's .env; a deploy refuses
-# an image built with others.
+# a release built with others.
 name: main
 on:
   push:
@@ -15,65 +14,10 @@ on:
 # Only main's newest commit is ever deployed, so a build that a newer push has
 # overtaken is not worth finishing.
 concurrency:
-  group: image-${{ github.ref }}
+  group: build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  image:
-    permissions:
-      contents: read
-      packages: write
-      attestations: write
-    runs-on: ubuntu-24.04-arm
-    steps:
-    - name: Check the build-time settings
-      env:
-        NEXT_PUBLIC_URL: ${{ vars.NEXT_PUBLIC_URL }}
-        NEXT_PUBLIC_DOMAIN: ${{ vars.NEXT_PUBLIC_DOMAIN }}
-        NEXT_PUBLIC_R2_PUBLIC_URL: ${{ vars.NEXT_PUBLIC_R2_PUBLIC_URL }}
-      run: |
-        for name in NEXT_PUBLIC_URL NEXT_PUBLIC_DOMAIN NEXT_PUBLIC_R2_PUBLIC_URL; do
-          if [ -z "${!name}" ]; then
-            echo "::error::The $name repository variable is not set, so the client bundle would be built without it"
-            exit 1
-          fi
-        done
-    - uses: docker/setup-buildx-action@v3
-    - uses: docker/login-action@v3
-      with:
-        registry: ghcr.io
-        username: ${{ github.actor }}
-        password: ${{ github.token }}
-    - id: arch
-      run: echo arch=arm64 >> "$GITHUB_OUTPUT"
-    # A deploy waits for this step by name; renaming it breaks that.
-    - name: Build and push the image
-      uses: docker/build-push-action@v6
-      with:
-        pull: "true"
-        push: "true"
-        no-cache: "false"
-        build-args: |
-          GIT_COMMIT=${{ github.sha }}
-          NEXT_PUBLIC_URL=${{ vars.NEXT_PUBLIC_URL }}
-          NEXT_PUBLIC_DOMAIN=${{ vars.NEXT_PUBLIC_DOMAIN }}
-          NEXT_PUBLIC_R2_PUBLIC_URL=${{ vars.NEXT_PUBLIC_R2_PUBLIC_URL }}
-        tags: ghcr.io/${{ github.repository }}:git-${{ github.sha }}-${{ steps.arch.outputs.arch }}
-        labels: |
-          org.opencontainers.image.revision=${{ github.sha }}
-        annotations: |
-          org.opencontainers.image.title=Typo Blue
-          org.opencontainers.image.description=ActivityPub-enabled text-only blogging platform
-          org.opencontainers.image.url=https://typo.blue/
-          org.opencontainers.image.source=https://github.com/yangnaru/typo-blue
-          org.opencontainers.image.revision=${{ github.sha }}
-          org.opencontainers.image.licenses=AGPL-3.0-only
-        cache-from:
-          type=registry,ref=ghcr.io/${{ github.repository }}:build-cache-${{ steps.arch.outputs.arch }}
-        cache-to:
-          type=registry,ref=ghcr.io/${{ github.repository }}:build-cache-${{ steps.arch.outputs.arch }},mode=max
-        provenance: false
-
   # typo-blue as the server runs it, natively under launchd with node from
   # mise (infra's apps/typo-blue): the release tarball
   # (scripts/build-native.sh), built on GitHub's macOS runner, Apple Silicon
@@ -90,7 +34,7 @@ jobs:
     - uses: actions/setup-node@v4
       with:
         node-version: 24
-    # The pnpm package.json names (packageManager), as the Dockerfile has it.
+    # The pnpm package.json names (packageManager).
     - run: |
         npm install --global corepack@latest
         corepack enable pnpm
