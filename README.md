@@ -86,8 +86,8 @@ cd editor && pnpm install && pnpm run check && pnpm run build
 
 ### 마이그레이션
 
-sqlx 마이그레이터를 씁니다. `migrations/0032_이름.sql`처럼 다음 번호로 파일을
-추가하면 (`sqlx migrate add 이름`도 됩니다) 바이너리에 들어가고
+sqlx 마이그레이터를 씁니다. `migrations/`에서 가장 큰 번호의 다음 번호로
+(`0032_instance_key.sql` 다음이면 `0033_이름.sql`) 파일을 추가하면 (`sqlx migrate add 이름`도 됩니다) 바이너리에 들어가고
 `typo-blue migrate`가 적용합니다. 이미 적용된 파일은 고치지 않습니다.
 `_sqlx_migrations`가 파일의 체크섬을 기록합니다.
 
