@@ -4,7 +4,8 @@
 //! The Next.js app applied the same files with drizzle-orm, which recorded
 //! them in `drizzle.__drizzle_migrations` instead. A database it migrated
 //! is adopted first: the migrations drizzle applied are recorded as applied
-//! for sqlx, which then carries on from there.
+//! for sqlx, which then carries on from there, and 0031 drops drizzle's
+//! record.
 
 use anyhow::Context as _;
 use sqlx::PgPool;
