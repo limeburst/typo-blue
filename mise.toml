@@ -1,4 +1,5 @@
 [tools]
+rust = "latest"
+# For the editor bundle (editor/) only.
 node = "latest"
 pnpm = "latest"
-"npm:pnpm" = "latest"

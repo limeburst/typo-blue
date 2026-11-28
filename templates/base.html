@@ -1,0 +1,32 @@
+{% import "macros.html" as m %}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}타이포 블루{% endblock %}</title>
+<meta name="description" content="{% block description %}타이포 블루는 새로운 블로깅 플랫폼입니다.{% endblock %}">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/static/style.css?v={{ version }}">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+{% block head %}{% endblock %}
+<script src="/static/app.js?v={{ version }}" defer></script>
+</head>
+<body>
+{% if viewer and viewer.masquerading %}
+<div class="banner">
+  <span>다른 사용자를 흉내내는 중입니다.</span>
+  <form method="post" action="/admin/exit-impersonation"><button type="submit">관리자 세션으로 돌아가기</button></form>
+</div>
+{% endif %}
+<div class="container">
+{% block header %}{{ m.site_header(viewer) }}{% endblock %}
+{% if flash %}<p class="flash" role="status">{{ flash }}</p>{% endif %}
+<main>
+{% block main %}{% endblock %}
+</main>
+{% block footer %}{% endblock %}
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

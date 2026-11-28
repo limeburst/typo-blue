@@ -1,14 +1,11 @@
-# Builds typo-blue's release for every commit on main (the native job below),
-# which the server runs.
-#
-# NEXT_PUBLIC_* are compiled into the client bundle, so they come from
-# repository variables that have to match the server's .env; a deploy refuses
-# a release built with others.
+# Checks every push and pull request, and builds typo-blue's release for every
+# commit on main (the native job below), which the server runs.
 name: main
 on:
   push:
     branches:
     - main
+  pull_request:
   workflow_dispatch:
 
 # Only main's newest commit is ever deployed, so a build that a newer push has
@@ -18,33 +15,53 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # typo-blue as the server runs it, natively under launchd with node from
-  # mise (infra's apps/typo-blue): the release tarball
-  # (scripts/build-native.sh), built on GitHub's macOS runner, Apple Silicon
-  # like the server, for @node-rs/argon2, and smoke-tested against a
-  # throwaway PostgreSQL. A deploy waits for this job by name and downloads
-  # its artifact by name; renaming either breaks that. Not on the server's
-  # own runners: this repository is public, and those run only private ones.
+  check:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: dtolnay/rust-toolchain@stable
+      with:
+        components: clippy, rustfmt
+    - uses: Swatinem/rust-cache@v2
+    - run: cargo fmt --check
+    - run: cargo clippy --locked --all-targets -- -D warnings
+    - run: cargo test --locked
+    # The editor bundle is checked in, as the server embeds it; it has to be
+    # the one its source builds.
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+    - name: Rebuild the editor bundle
+      working-directory: editor
+      run: |
+        npm install --global corepack@latest
+        corepack enable pnpm
+        corepack install
+        pnpm install --frozen-lockfile
+        pnpm run check
+        pnpm run build
+    - name: Check the editor bundle is up to date
+      run: git diff --exit-code static/editor.js
+
+  # typo-blue as the server runs it, natively under launchd (infra's
+  # apps/typo-blue): the release tarball (scripts/build-native.sh), built on
+  # GitHub's macOS runner, Apple Silicon like the server, and smoke-tested
+  # against a throwaway PostgreSQL. A deploy waits for this job by name and
+  # downloads its artifact by name; renaming either breaks that. Not on the
+  # server's own runners: this repository is public, and those run only
+  # private ones.
   native:
+    if: github.event_name != 'pull_request'
     permissions:
       contents: read
     runs-on: macos-15
     steps:
     - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: 24
-    # The pnpm package.json names (packageManager).
-    - run: |
-        npm install --global corepack@latest
-        corepack enable pnpm
-        corepack install
-    - run: pnpm install --frozen-lockfile
+    - uses: dtolnay/rust-toolchain@stable
+    - uses: Swatinem/rust-cache@v2
     - name: Build the release
-      env:
-        NEXT_PUBLIC_URL: ${{ vars.NEXT_PUBLIC_URL }}
-        NEXT_PUBLIC_DOMAIN: ${{ vars.NEXT_PUBLIC_DOMAIN }}
-        NEXT_PUBLIC_R2_PUBLIC_URL: ${{ vars.NEXT_PUBLIC_R2_PUBLIC_URL }}
       run: scripts/build-native.sh "$RUNNER_TEMP/typo-blue.tar.gz"
     # The major version the server runs.
     - name: Smoke-test the release

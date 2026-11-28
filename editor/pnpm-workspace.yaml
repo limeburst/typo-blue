@@ -1,0 +1,4 @@
+# Keep dependency install scripts disabled; esbuild's binary comes from its
+# platform package.
+allowBuilds:
+  'esbuild': false

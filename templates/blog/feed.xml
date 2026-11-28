@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <generator uri="{{ base }}">typo.blue</generator>
+  <link rel="self" href="{{ base }}/@{{ slug }}/feed.xml" type="application/atom+xml"/>
+  <link rel="alternate" href="{{ base }}/@{{ slug }}" type="text/html"/>
+  <id>{{ base }}/@{{ slug }}/feed.xml</id>
+  <title type="text">{{ title }}</title>
+  <subtitle>{{ subtitle }}</subtitle>
+{% if updated %}
+  <updated>{{ updated }}</updated>
+{% endif %}
+{% for entry in entries %}
+  <entry>
+    <title type="text">{{ entry.title }}</title>
+    <id>{{ entry.url }}</id>
+    <author><name>{{ title }}</name></author>
+    <link rel="alternate" href="{{ entry.url }}" type="text/html" title="{{ entry.title }}"/>
+    <published>{{ entry.published }}</published>
+    <updated>{{ entry.updated }}</updated>
+    <content type="html">{{ entry.content }}</content>
+  </entry>
+{% endfor %}
+</feed>

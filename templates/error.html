@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}{{ message }} · 타이포 블루{% endblock %}
+{% block main %}
+<div class="stack-4">
+  <p>{{ message }}</p>
+  <p><a class="blue" href="/">홈으로 돌아가기</a></p>
+</div>
+{% endblock %}
+{% block footer %}{{ m.site_footer() }}{% endblock %}

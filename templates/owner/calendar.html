@@ -1,0 +1,57 @@
+{% extends "owner/layout.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<div class="stack-4">
+  <h3 class="xl">발행 달력</h3>
+  <div class="row">
+    <div class="pill" role="group" aria-label="달 이동">
+      <a href="?month={{ previous }}" aria-label="이전 달">‹</a>
+      <a href="?month={{ current_month }}"{% if month == current_month %} aria-current="true"{% endif %}>오늘</a>
+      <a href="?month={{ next }}" aria-label="다음 달">›</a>
+    </div>
+    <span class="bold tabular">{{ month_label }}</span>
+  </div>
+  <table class="calendar" aria-label="블로그 발행 캘린더">
+    <thead><tr>{% for d in weekdays %}<th scope="col">{{ d }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for week in weeks %}
+      <tr>
+        {% for day in week %}
+        <td class="{% if not day.in_month %}outside {% endif %}{% if day.count %}published {% endif %}{% if day.today %}today {% endif %}{% if day.selected %}selected{% endif %}">
+          <a href="{{ day.href }}"{% if day.count %} title="{{ day.count }}개"{% endif %}>{{ day.day }}</a>
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted">이번 달 {{ stats.this_month }}개 · 전체 {{ stats.total }}개 · 발행 일수 {{ stats.days }}일 · 최장 연속 {{ stats.longest }}일 · 현재 연속 {{ stats.current }}일</p>
+  <form class="row small" method="get">
+    <input type="hidden" name="month" value="{{ month }}">
+    <label>기간 <input type="date" name="from" class="field" style="width:auto" value="{{ from or '' }}" required></label>
+    <label>~ <input type="date" name="to" class="field" style="width:auto" value="{{ to or '' }}"></label>
+    <button type="submit" class="button">보기</button>
+  </form>
+  {% if selected %}
+  <section class="stack-2">
+    <h3 class="lg">{{ selected.heading }}</h3>
+    {% if selected.summary %}<p class="muted">{{ selected.summary }}</p>{% endif %}
+    {% if selected.posts %}
+    <ul class="plain stack-2">
+      {% for post in selected.posts %}
+      <li>
+        <a href="{{ post.edit_url }}" class="semibold">{{ post.title }}</a>
+        <p class="muted xs tabular">{{ post.time }} · <a href="{{ post.url }}" target="_blank" class="underline">보기</a></p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">발행된 글이 없습니다.</p>
+    {% endif %}
+    <p><a class="text-button" href="?month={{ month }}">선택 해제</a></p>
+  </section>
+  {% else %}
+  <p class="muted">달력에서 날짜를 선택하면 그날 발행된 글을 볼 수 있습니다.</p>
+  {% endif %}
+</div>
+{% endblock %}

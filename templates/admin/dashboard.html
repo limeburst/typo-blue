@@ -1,0 +1,33 @@
+{% extends "admin/layout.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<div class="stack-8">
+  <section class="stack-2">
+    <h3 class="xl">대시보드</h3>
+    <ul class="plain">
+      <li>사용자 {{ metrics.users|number }}명 · 블로그 {{ metrics.blogs|number }}개</li>
+      <li>발행된 글 {{ metrics.posts|number }}개 <span class="muted">(최근 7일 {{ metrics.recent|number }}개)</span></li>
+      <li>이메일 구독자 {{ metrics.subscribers|number }}명 · 연합 팔로워 {{ metrics.followers|number }}명</li>
+    </ul>
+  </section>
+  <section class="stack-2">
+    <h3 class="lg">블로그 목록</h3>
+    <div class="row small">
+      <span class="muted">정렬</span>
+      <div class="pill" role="group" aria-label="정렬">
+        {% for s in sorts %}<a href="{{ s.href }}"{% if s.active %} aria-current="true"{% endif %}>{{ s.label }}</a>{% endfor %}
+      </div>
+    </div>
+    <ul class="plain stack-4">
+      {% for b in blogs %}
+      <li class="stack-1 break-all">
+        <p><a href="/@{{ b.slug }}" class="bold">@{{ b.slug }}</a> <span class="muted">{{ b.email }}</span></p>
+        <p class="muted small">글 {{ b.post_count }}개 · 최근 활동 {{ b.last_activity }} · 연합 팔로워 {{ b.followers }} · 구독자 {{ b.subscribers }}</p>
+        <p class="small"><span class="muted">최근 글: </span>{% if b.latest_post_url %}<a href="{{ b.latest_post_url }}">{{ b.latest_post_title }}</a>{% else %}<span class="muted">글 없음</span>{% endif %}</p>
+        {{ m.user_actions(b.user_id, b.is_admin, b.is_self, "/admin") }}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

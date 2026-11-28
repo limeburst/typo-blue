@@ -1,0 +1,56 @@
+{% extends "owner/layout.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<div class="stack-8">
+  <section class="stack-2">
+    <h3 class="xl">연합우주</h3>
+    {% if profile %}
+    <p>핸들: {{ m.handle(profile.handle, class="select-all") }}</p>
+    <p>이름: {{ profile.name or "" }} <a href="/@{{ blog.slug }}/settings" class="muted small">(블로그 제목이 연합우주에서의 이름으로 쓰입니다)</a></p>
+    {% if profile.summary %}<p>설명: {{ profile.summary }}</p>{% endif %}
+    <p class="muted">마스토돈, 미스키 등 연합우주 사용자들이 {{ m.handle(profile.handle, tag="span", class="select-all") }}을 팔로우하면 새 글이 발행될 때 받아볼 수 있습니다.</p>
+    {% else %}
+    <p>이 블로그는 아직 연합우주에 연결되어 있지 않습니다.</p>
+    <ul class="bullets muted">
+      <li>연결하면 블로그를 연합우주에서 찾을 수 있습니다.</li>
+      <li>마스토돈 등의 사용자들이 새 글을 팔로우할 수 있습니다.</li>
+      <li>연합우주에서의 반응(댓글, 리액션 등)을 알림으로 받습니다.</li>
+    </ul>
+    <form method="post" action="/@{{ blog.slug }}/fediverse/enable">
+      <button type="submit" class="button">연합우주에 연결하기</button>
+    </form>
+    {% endif %}
+  </section>
+  {% if profile %}
+  <section class="stack-2">
+    <h3 class="lg">팔로워 ({{ followers|length }}명)</h3>
+    {% if followers %}
+    <ul class="plain stack-2">
+      {% for f in followers %}
+      <li class="break-all">
+        <span class="semibold">{% if f.name %}{{ f.name }}{% else %}<span class="muted">이름 없음</span>{% endif %}</span>
+        <p class="muted xs tabular"><a href="{{ f.url }}" target="_blank" rel="noopener noreferrer">{{ m.handle(f.handle, tag="span") }}</a>{% if f.since %} · {{ f.since }} 팔로우{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">아직 팔로워가 없습니다.</p>
+    {% endif %}
+  </section>
+  <section class="stack-2">
+    <h3 class="lg">연합우주 연결 끊기</h3>
+    <p class="muted">연합우주 연동을 비활성화하고 모든 게시물을 연합우주에서 제거합니다.</p>
+    <form method="post" action="/@{{ blog.slug }}/fediverse/disable" data-confirm="이 작업은 되돌릴 수 없습니다.
+
+• 연합우주에 게시물 삭제 요청을 보냅니다.
+• 연합우주의 특성 상, 모든 게시물이 삭제되지 않을 수 있습니다.
+• 모든 팔로워와의 연결이 해제됩니다.
+• ActivityPub 프로필이 완전히 제거됩니다.
+
+정말로 연합우주를 비활성화하시겠습니까?">
+      <button type="submit" class="button danger">연합우주 비활성화</button>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

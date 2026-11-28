@@ -1,0 +1,25 @@
+{% extends "owner/layout.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<div class="stack-8">
+  <section class="stack-4">
+    <h3 class="lg">블로그 정보 수정</h3>
+    <form class="form" method="post" action="/@{{ blog.slug }}/settings">
+      <label for="name">블로그 제목</label>
+      <input type="text" id="name" name="name" class="field roomy" placeholder="블로그 제목을 적어 주세요." value="{{ name }}">
+      <label for="description">블로그 설명</label>
+      <textarea id="description" name="description" class="field roomy" rows="3" placeholder="블로그 설명을 적어 주세요.">{{ description }}</textarea>
+      <label class="check"><input type="checkbox" name="discoverable" value="on"{% if discoverable %} checked{% endif %}> 타이포 블루 메인에 새 글 노출</label>
+      <button type="submit" class="button">저장</button>
+    </form>
+  </section>
+  <section class="stack-2">
+    <h3 class="lg">블로그 삭제</h3>
+    <p class="muted">블로그 "{{ blog.slug }}"와 모든 글{% if post_count > 0 %} {{ post_count }}개{% endif %}가 영구적으로 삭제되고, 연합우주 연동 시 연합우주에도 삭제를 요청합니다. 이 작업은 되돌릴 수 없습니다. 삭제하려면 "{{ blog.slug }}"를 입력해 주세요.</p>
+    <form class="form" method="post" action="/@{{ blog.slug }}/settings/delete">
+      <input type="text" name="confirm" class="field" aria-label="삭제 확인 입력" placeholder="{{ blog.slug }}" autocomplete="off" data-must-equal="{{ blog.slug }}" required>
+      <button type="submit" class="button danger" disabled>블로그 삭제</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

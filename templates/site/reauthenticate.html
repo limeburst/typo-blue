@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}본인 확인 · 타이포 블루{% endblock %}
+{% block main %}
+<div class="stack-4">
+  <h3 class="lg">본인 확인</h3>
+  {{ m.notice(error, notice) }}
+  {% if use_code or not has_password %}
+    {% if challenge_id %}
+    <form class="form" method="post" action="/account/reauthenticate">
+      <input type="hidden" name="next" value="{{ next }}">
+      <input type="hidden" name="method" value="code">
+      <input type="hidden" name="challenge_id" value="{{ challenge_id }}">
+      <input type="text" name="code" class="field" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="확인 코드" placeholder="확인 코드" required autofocus>
+      <button type="submit" class="button">확인</button>
+    </form>
+    {% else %}
+    <p>{{ email }}(으)로 확인 코드를 보내 드립니다.</p>
+    <form class="form" method="post" action="/account/reauthenticate">
+      <input type="hidden" name="next" value="{{ next }}">
+      <input type="hidden" name="method" value="send-code">
+      <button type="submit" class="button">확인 코드 보내기</button>
+    </form>
+    {% endif %}
+    {% if has_password %}
+    <p class="small"><a class="blue" href="{{ next }}">비밀번호로 확인하기</a></p>
+    {% endif %}
+  {% else %}
+    <form class="form" method="post" action="/account/reauthenticate">
+      <input type="hidden" name="next" value="{{ next }}">
+      <input type="hidden" name="method" value="password">
+      <input type="email" class="field" autocomplete="username" value="{{ email }}" aria-label="이메일 주소" readonly hidden>
+      <input type="password" name="password" class="field" autocomplete="current-password" aria-label="비밀번호" placeholder="계속하려면 비밀번호를 입력해 주세요." required autofocus>
+      <button type="submit" class="button">확인</button>
+    </form>
+    <p class="small"><a class="blue" href="{{ next }}?code=true">이메일로 확인하기</a></p>
+  {% endif %}
+</div>
+{% endblock %}
+{% block footer %}{{ m.site_footer() }}{% endblock %}

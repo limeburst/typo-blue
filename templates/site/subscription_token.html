@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}{% if confirm %}구독 확인{% else %}구독 해지{% endif %} · 타이포 블루{% endblock %}
+{% block main %}
+<div class="stack-4">
+  <h3 class="lg">{% if confirm %}구독 확인{% else %}구독 해지{% endif %}</h3>
+  {% if message %}
+    <p{% if not done %} class="red"{% endif %}>{{ message }}</p>
+  {% elif email %}
+    <p>{{ blog_name }} 블로그의 메일링 리스트{% if confirm %} 구독을 확인합니다{% else %}에서 구독을 해지합니다{% endif %}.</p>
+    <p class="muted">{{ email }}</p>
+    <form method="post" action="{% if confirm %}/subscribe/confirm{% else %}/unsubscribe{% endif %}">
+      <input type="hidden" name="token" value="{{ token }}">
+      <button type="submit" class="button{% if not confirm %} danger{% endif %}">{% if confirm %}구독 확인{% else %}구독 해지{% endif %}</button>
+    </form>
+  {% else %}
+    <p class="red">{% if confirm %}유효하지 않거나 만료된 링크입니다.{% else %}유효하지 않은 구독해지 링크입니다.{% endif %}</p>
+  {% endif %}
+</div>
+{% endblock %}
+{% block footer %}{{ m.site_footer() }}{% endblock %}

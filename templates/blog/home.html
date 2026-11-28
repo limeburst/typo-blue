@@ -1,0 +1,35 @@
+{% extends "blog/layout.html" %}
+{% import "macros.html" as m %}
+{% block head %}
+<link rel="canonical" href="{{ site_url }}/@{{ blog.slug }}">
+{{ super() }}
+{% endblock %}
+{% block content %}
+<div class="stack-8" data-track-blog="{{ blog.id }}">
+  {% if years %}
+  <div class="groups">
+    {% for year in years %}
+    <section class="group">
+      <h4 class="group-heading"><span class="tabular">{{ year.year }}년</span></h4>
+      <ul class="plain stack-2">
+        {% for post in year.posts %}
+        <li class="between">
+          <a href="{{ post.url }}" class="tabular">{{ post.title }}{% if post.draft %}<span class="muted"> (초안)</span>{% endif %}</a>
+          <a href="{{ post.url }}" class="muted small tabular">{{ post.date }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>아직 글이 없습니다.</p>
+  {% endif %}
+  {% if is_owner %}
+  <div class="row">
+    <a class="button" href="/@{{ blog.slug }}/posts/new">새 글 작성</a>
+    <a class="button" href="/@{{ blog.slug }}/posts">블로그 관리</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

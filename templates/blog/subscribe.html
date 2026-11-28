@@ -1,0 +1,26 @@
+{% extends "blog/layout.html" %}
+{% import "macros.html" as m %}
+{% block title %}구독 · {{ blog.name }}{% endblock %}
+{% block content %}
+<div class="stack-8">
+  <section class="stack-2">
+    <h3 class="bold">메일링 리스트 구독</h3>
+    <p class="muted">{{ blog.name }}에 새 글이 올라오면 이메일로 받아볼 수 있습니다.</p>
+    {% if message %}<p class="flash{% if not ok %} error{% endif %}" role="status">{{ message }}</p>{% endif %}
+    <form class="row" method="post" action="/@{{ blog.slug }}/subscribe">
+      <input type="email" name="email" class="field" style="flex:1;min-width:0;width:auto" aria-label="이메일 주소" placeholder="이메일 주소" value="{{ email or '' }}" required>
+      <button type="submit" class="button">구독</button>
+    </form>
+  </section>
+  {% if fediverse_handle %}
+  <section class="stack-2">
+    <h3 class="bold">연합우주 팔로우</h3>
+    <p class="muted">마스토돈, 미스키 등에서 이 핸들을 검색해 팔로우할 수 있습니다.</p>
+    <div class="row">
+      {{ m.handle(fediverse_handle, class="mono blue break-all select-all") }}
+      <button type="button" class="text-button" data-copy="{{ fediverse_handle }}">복사</button>
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

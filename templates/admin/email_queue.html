@@ -1,0 +1,26 @@
+{% extends "admin/layout.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<div class="stack-8">
+  <section class="stack-2">
+    <h3 class="xl">이메일 큐</h3>
+    <p>대기 {{ pending }} · 처리 중 {{ processing }} · 완료 {{ completed }} · <span{% if failed %} class="red"{% endif %}>실패 {{ failed }}</span></p>
+  </section>
+  <section class="stack-2">
+    <h3 class="lg">최근 실패 20건</h3>
+    {% if failures %}
+    <ul class="plain stack-3">
+      {% for f in failures %}
+      <li class="break-all">
+        <span class="bold tabular">{{ f.at }}</span> {{ f.email }}
+        <p class="muted small">{{ f.kind }} · 재시도 {{ f.retries }}</p>
+        {% if f.error %}<p class="red small clamp-2">{{ f.error }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">실패한 항목이 없습니다.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

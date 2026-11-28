@@ -1,0 +1,17 @@
+{% extends "admin/layout.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<div class="stack-4">
+  <h3 class="xl">사용자</h3>
+  <p class="muted">가입한 순서대로 {{ users|length }}명</p>
+  <ul class="plain stack-4">
+    {% for u in users %}
+    <li class="stack-1 break-all">
+      <p><span class="bold tabular">{{ u.joined }}</span> {{ u.email }}{% if u.is_admin %}<span class="blue"> · 관리자</span>{% endif %}</p>
+      <p class="muted small">블로그 {% if u.slug %}@{{ u.slug }}{% else %}없음{% endif %} · 최근 로그인 {{ u.last_login or "-" }}</p>
+      {{ m.user_actions(u.id, u.is_admin, u.is_self, "/admin/users") }}
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

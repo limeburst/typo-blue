@@ -1,0 +1,43 @@
+{% extends "owner/layout.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<div class="stack-4">
+  <div class="row">
+    <h3 class="xl">알림{% if unread > 0 %} (읽지 않음 {{ unread }}개){% endif %}</h3>
+    {% if unread > 0 %}
+    <form class="inline-form" method="post" action="/@{{ blog.slug }}/notifications/read-all"><button type="submit" class="text-button">모두 읽음 표시</button></form>
+    {% endif %}
+  </div>
+  <p class="muted">연합우주에서 받은 멘션, 답글, 인용, 공유, 리액션을 확인할 수 있습니다.</p>
+  {% if groups %}
+  <div class="groups">
+    {% for group in groups %}
+    <section class="group">
+      {{ m.day_heading(group.relative, group.label) }}
+      <ul class="plain stack-3">
+        {% for n in group.items %}
+        <li>
+          <div class="between">
+            <span><span class="semibold{% if not n.read %} blue{% endif %}">{{ n.label }}</span> {{ n.actor }}</span>
+            <span class="muted xs tabular">{% if n.reply_url %}<a href="{{ n.reply_url }}" target="_blank" rel="noopener noreferrer" class="underline">{{ n.time }}</a>{% else %}{{ n.time }}{% endif %}</span>
+          </div>
+          <p class="muted xs truncate">{{ m.handle(n.handle, tag="span") }}</p>
+          <p class="small">→ <a href="{{ n.post_url }}" target="_blank" rel="noopener noreferrer" class="underline">{{ n.post_title }}</a></p>
+          {% if n.content %}<div class="muted small clamp-2">{{ n.content|safe }}</div>{% endif %}
+          <div class="row">
+            {% if not n.read %}
+            <form class="inline-form" method="post" action="/@{{ blog.slug }}/notifications/{{ n.id }}/read"><button type="submit" class="text-button">읽음 표시</button></form>
+            {% endif %}
+            <form class="inline-form" method="post" action="/@{{ blog.slug }}/notifications/{{ n.id }}/delete" data-confirm="이 알림을 삭제할까요?"><button type="submit" class="text-button">삭제</button></form>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>아직 알림이 없습니다.</p>
+  {% endif %}
+</div>
+{% endblock %}

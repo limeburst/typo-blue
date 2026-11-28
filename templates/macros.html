@@ -1,0 +1,71 @@
+{% macro site_header(viewer) %}
+<header class="site-header">
+  <h1 class="logo"><a href="/">typo <span class="blue">blue</span></a></h1>
+  <nav aria-label="계정">
+    <div class="pill" role="group">
+      {% if viewer %}
+        {% for slug in viewer.blogs %}
+          <a href="/@{{ slug }}">{% if viewer.blogs|length == 1 %}내 블로그{% else %}@{{ slug }}{% endif %}</a>
+        {% endfor %}
+        {% if viewer.is_admin %}<a href="/admin">관리자</a>{% endif %}
+        <a href="/account">내 계정</a>
+        <form method="post" action="/auth/logout"><button type="submit">로그아웃</button></form>
+      {% else %}
+        <a href="/auth/signin">로그인</a>
+      {% endif %}
+      <button type="button" data-theme-toggle aria-label="화면 테마 바꾸기">테마</button>
+    </div>
+  </nav>
+</header>
+{% endmacro %}
+
+{% macro site_footer() %}
+<footer class="footer">
+  <div class="between small">
+    <a href="/" class="semibold wordmark">typo <span class="blue">blue</span></a>
+    <p class="muted"><a href="/about">소개</a> · <a href="/design">디자인</a> · <a href="{{ source_url }}">소스 코드</a></p>
+  </div>
+</footer>
+{% endmacro %}
+
+{# A row of links with the current one filled in. #}
+{% macro nav(label, links) %}
+<nav aria-label="{{ label }}">
+  <div class="pill" role="group">
+    {% for link in links %}
+      <a href="{{ link.href }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.label }}</a>
+    {% endfor %}
+  </div>
+</nav>
+{% endmacro %}
+
+{# The heading for a day's group: "오늘 9월 27일 일". #}
+{% macro day_heading(relative, label) %}
+<h4 class="group-heading">{% if relative %}<span class="relative">{{ relative }}</span>{% endif %}<span class="tabular">{{ label }}</span></h4>
+{% endmacro %}
+
+{# Cloudflare takes a fediverse handle for an email address and hides it;
+   these comments tell it to leave the handle alone. #}
+{% macro handle(value, tag="code", class="") %}
+<{{ tag }}{% if class %} class="{{ class }}"{% endif %}><!--email_off-->{{ value }}<!--/email_off--></{{ tag }}>
+{%- endmacro %}
+
+{% macro notice(error=none, notice=none) %}
+{% if error %}<p class="flash error" role="alert">{{ error }}</p>{% endif %}
+{% if notice %}<p class="flash" role="status">{{ notice }}</p>{% endif %}
+{% endmacro %}
+
+{% macro user_actions(user_id, is_admin, is_self, back) %}
+<div class="row small">
+  <form class="inline-form" method="post" action="/admin/set-admin">
+    <input type="hidden" name="user_id" value="{{ user_id }}">
+    <input type="hidden" name="is_admin" value="{% if is_admin %}false{% else %}true{% endif %}">
+    <input type="hidden" name="back" value="{{ back }}">
+    <button type="submit" class="button{% if is_admin %} danger{% endif %}"{% if is_self %} disabled{% endif %}>{% if is_admin %}관리자 해제{% else %}관리자 지정{% endif %}</button>
+  </form>
+  <form class="inline-form" method="post" action="/admin/impersonate">
+    <input type="hidden" name="user_id" value="{{ user_id }}">
+    <button type="submit" class="button">흉내내기</button>
+  </form>
+</div>
+{% endmacro %}

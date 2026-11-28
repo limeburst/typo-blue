@@ -1,0 +1,72 @@
+{% extends "owner/layout.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<div class="stack-8">
+  <section class="stack-2">
+    <h3 class="xl">분석</h3>
+    <ul class="plain">
+      <li>방문 {{ overview.visits|number }}회 <span class="muted">(순방문자 {{ overview.unique_visitors|number }}명)</span></li>
+      <li>발행된 글 {{ overview.published_posts|number }}개 <span class="muted">(전체 {{ overview.total_posts|number }}개)</span></li>
+      <li>이메일 구독자 {{ overview.subscribers|number }}명</li>
+      <li>이메일 열람률 {{ overview.open_rate }} <span class="muted">({{ overview.emails_sent|number }}통 중 {{ overview.emails_opened|number }}통 열람)</span></li>
+    </ul>
+  </section>
+  {% if fediverse %}
+  <section class="stack-2">
+    <h3 class="lg">연합우주</h3>
+    <ul class="plain">
+      <li>팔로워 {{ fediverse.followers|number }}명 · 팔로잉 {{ fediverse.following|number }}명</li>
+      <li>알림 {{ fediverse.total|number }}개 <span class="muted">(읽지 않음 {{ fediverse.unread|number }}개)</span></li>
+      <li>상호작용 {{ fediverse.interactions|number }}회 <span class="muted">(좋아요 {{ fediverse.likes|number }} · 공유 {{ fediverse.shares|number }})</span></li>
+    </ul>
+  </section>
+  {% endif %}
+  <section class="stack-2">
+    <h3 class="lg">최근 방문자</h3>
+    {% if trends %}
+    <div class="scroll-x">
+      <table class="plain">
+        <thead><tr><th>날짜</th><th>방문</th><th>순방문자</th><th>방문/순방문자</th></tr></thead>
+        <tbody>
+          {% for t in trends %}<tr><td>{{ t.day }}</td><td>{{ t.visits|number }}</td><td>{{ t.unique_visitors|number }}</td><td>{{ t.ratio }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small">최근 {{ trends|length }}일. 방문/순방문자 비율이 높을수록 재방문이 많습니다.</p>
+    {% else %}
+    <p class="muted">아직 방문자 데이터가 없습니다.</p>
+    {% endif %}
+  </section>
+  <section class="stack-2">
+    <h3 class="lg">글별 성과</h3>
+    {% if performance %}
+    <ul class="plain stack-2">
+      {% for p in performance %}
+      <li>
+        {% if p.date %}<span class="bold tabular">{{ p.date }}</span> {% endif %}<a href="{{ p.url }}">{{ p.title }}</a>
+        <p class="muted small tabular">조회 {{ p.views|number }} · 이메일 {{ p.emails_sent|number }}{% if p.emails_sent > 0 %} · 열람 {{ p.emails_opened|number }} ({{ p.open_rate }}){% endif %}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">글이 없습니다.</p>
+    {% endif %}
+  </section>
+  <section class="stack-2">
+    <h3 class="lg">이메일 (최근 30일)</h3>
+    {% if email.days %}
+    <p>발송 {{ email.sent|number }}통 · 열람률 {{ email.open_rate }} · 클릭률 {{ email.click_rate }} · 클릭 {{ email.clicked|number }}회</p>
+    <div class="scroll-x">
+      <table class="plain">
+        <thead><tr><th>날짜</th><th>발송</th><th>열람</th><th>클릭</th><th>열람률</th><th>클릭률</th></tr></thead>
+        <tbody>
+          {% for d in email.days %}<tr><td>{{ d.day }}</td><td>{{ d.sent|number }}</td><td>{{ d.opened|number }}</td><td>{{ d.clicked|number }}</td><td>{{ d.open_rate }}</td><td>{{ d.click_rate }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="muted">아직 이메일 데이터가 없습니다.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

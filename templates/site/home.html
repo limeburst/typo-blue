@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<div class="stack-4">
+  {% if has_no_blog %}
+  <nav class="row"><a class="button" href="/blogs/new">블로그 만들기</a></nav>
+  {% endif %}
+  {% if groups %}
+  <section class="stack-4">
+    <h3 class="bold">최근 새 글</h3>
+    <div class="groups">
+      {% for group in groups %}
+      <section class="group">
+        {% if group.month %}
+        <h4 class="group-heading"><span class="tabular">{{ group.label }}</span></h4>
+        {% else %}
+        {{ m.day_heading(group.relative, group.label) }}
+        {% endif %}
+        <ul class="plain stack-3">
+          {% for post in group.items %}
+          <li>
+            <p>
+              <a href="{{ post.url }}" class="semibold">{{ post.title }}</a>
+              <a href="{{ post.blog_url }}" class="muted small">{{ post.blog_name }}</a>
+              {%- if group.month %}<span class="muted small tabular"> · {{ post.date }}</span>{% endif %}
+            </p>
+            <p class="muted small clamp-2">{{ post.preview }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+{% block footer %}{{ m.site_footer() }}{% endblock %}

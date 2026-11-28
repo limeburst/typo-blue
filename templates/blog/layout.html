@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}{{ blog.name }}{% endblock %}
+{% block description %}{{ blog.description or "" }}{% endblock %}
+{% block head %}
+<link rel="alternate" type="application/atom+xml" title="{{ blog.name }}" href="{{ site_url }}/@{{ blog.slug }}/feed.xml">
+{% block alternate %}
+{% if actor_iri %}<link rel="alternate" type="application/activity+json" href="{{ actor_iri }}">{% endif %}
+{% endblock %}
+{% endblock %}
+{% block main %}
+<div class="blog-heading">
+  <h2><a href="/@{{ blog.slug }}">{{ blog.name }}</a></h2>
+  {% if blog.description %}<p class="muted">{{ blog.description }}</p>{% endif %}
+</div>
+{% block content %}{% endblock %}
+{% endblock %}
+{% block footer %}
+<footer class="footer">
+  <div class="between xs semibold">
+    <a href="/" class="wordmark"><span class="muted">powered by</span> typo <span class="blue">blue</span></a>
+    <span class="muted tabular">HIT {{ blog.visitor_count|number }} · <a href="/@{{ blog.slug }}/subscribe">구독</a></span>
+  </div>
+</footer>
+{% endblock %}

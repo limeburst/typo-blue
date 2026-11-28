@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}블로그 만들기 · 타이포 블루{% endblock %}
+{% block main %}
+<div class="stack-4">
+  <h2 class="xl">블로그 만들기</h2>
+  {{ m.notice(error) }}
+  <form class="form" method="post" action="/blogs/new">
+    <label for="slug">블로그 ID</label>
+    <input id="slug" name="slug" class="field" value="{{ slug }}" placeholder="영문, 숫자, 밑줄" maxlength="19" pattern="[A-Za-z0-9_]+" required autofocus>
+    <p class="muted small">블로그 주소는 {{ site_domain }}/@블로그ID 가 됩니다.</p>
+    <button type="submit" class="button">만들기</button>
+  </form>
+</div>
+{% endblock %}
+{% block footer %}{{ m.site_footer() }}{% endblock %}

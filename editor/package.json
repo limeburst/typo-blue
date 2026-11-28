@@ -1,0 +1,22 @@
+{
+  "name": "typo-blue-editor",
+  "private": true,
+  "description": "The post editor, bundled into ../static/editor.js, which the server embeds.",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --minify --format=iife --target=es2022 --legal-comments=none --outfile=../static/editor.js",
+    "check": "tsc6 --noEmit"
+  },
+  "devDependencies": {
+    "@tiptap/core": "3.31.3",
+    "@tiptap/extension-image": "3.31.3",
+    "@tiptap/extension-link": "3.31.3",
+    "@tiptap/extension-typography": "3.31.3",
+    "@tiptap/extensions": "3.31.3",
+    "@tiptap/pm": "3.31.3",
+    "@tiptap/starter-kit": "3.31.3",
+    "esbuild": "0.28.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  },
+  "packageManager": "pnpm@12.6.0"
+}

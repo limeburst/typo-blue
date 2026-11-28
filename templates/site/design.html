@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}디자인 · 타이포 블루{% endblock %}
+{% block main %}
+<div class="stack-8">
+  <section class="stack-4">
+    <h2 class="xl">디자인</h2>
+    <ul class="bullets">
+      <li>하나의 좁은 단에 모든 내용을 담습니다.</li>
+      <li>카드, 배지, 그림자, 아이콘 대신 글과 여백으로 구분합니다.</li>
+      <li>이동은 파란 글자 링크로, 동작은 파란 테두리 버튼으로 합니다.</li>
+      <li>관련된 버튼과 메뉴는 하나의 버튼 묶음으로 붙여 둡니다.</li>
+      <li>부가 정보는 회색으로 한 줄에 모아 · 로 나눕니다.</li>
+      <li>목록의 줄은 제목으로 시작하고, 부가 정보는 그 아래 줄에 둡니다.</li>
+    </ul>
+  </section>
+  <section class="stack-2">
+    <h2 class="xxl bold">블로그 이름</h2>
+    <h3 class="xl">페이지 제목</h3>
+    <h3 class="lg">구역 제목</h3>
+    <h4 class="bold">소제목</h4>
+    <p>본문 글자입니다. 한국어 문장은 단어 단위로 줄을 바꿉니다.</p>
+    <p class="muted small">기본 · 단어 단위 줄바꿈</p>
+  </section>
+  <section class="stack-2">
+    <p class="logo">typo <span class="blue">blue</span></p>
+    <div class="pill" role="group"><a href="/design" aria-current="page">현재 페이지</a><a href="/about">다른 메뉴</a><a href="/">또 다른 메뉴</a></div>
+    <div class="row"><button class="button" type="button">저장</button><button class="button danger" type="button">삭제</button><button class="button" type="button" disabled>비활성</button><a class="button" href="/design">링크 버튼</a></div>
+    <div class="row"><button class="text-button" type="button">글자 버튼</button><button class="text-button" type="button" disabled>비활성 글자 버튼</button></div>
+    <input class="field" placeholder="입력란">
+  </section>
+  <section class="groups">
+    <section class="group">
+      {{ m.day_heading("오늘", "9월 27일 일") }}
+      <ul class="plain stack-2"><li class="between"><a href="/design">목록의 줄</a><span class="muted small tabular">9월 27일</span></li></ul>
+    </section>
+  </section>
+  <section class="prose">
+    <h2>소제목</h2>
+    <p><strong>굵게</strong>, <em>기울임</em>, <a href="/design">링크</a>.</p>
+    <ul><li>목록 하나</li><li>목록 둘</li></ul>
+    <blockquote><p>인용문입니다.</p></blockquote>
+  </section>
+</div>
+{% endblock %}
+{% block footer %}{{ m.site_footer() }}{% endblock %}

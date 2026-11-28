@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}{{ blog.name }} · 타이포 블루{% endblock %}
+{% block main %}
+<div class="owner-heading">
+  <h2><a href="/@{{ blog.slug }}">{{ blog.name }}</a></h2>
+  {{ m.nav("블로그 관리", nav) }}
+</div>
+{% block content %}{% endblock %}
+{% endblock %}

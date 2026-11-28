@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}소개 · 타이포 블루{% endblock %}
+{% block main %}
+<div class="stack-4">
+  <h2 class="xl">소개</h2>
+  <p>타이포 블루는 새로운 블로깅 플랫폼입니다</p>
+  <ul class="bullets">
+    <li>텍스트와 이미지 등을 포함한 게시물을 쓸 수 있습니다.</li>
+    <li>독자들이 이메일로 새 글을 구독할 수 있습니다.</li>
+    <li>연합우주로 글을 발행할 수 있습니다.</li>
+  </ul>
+  <p>지금 <a href="/auth/signin" class="blue">이메일로 가입</a>하고 블로그를 만들어 보세요.</p>
+</div>
+{% endblock %}
+{% block footer %}{{ m.site_footer() }}{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "blog/layout.html" %}
+{% import "macros.html" as m %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+{% block alternate %}
+{% if note_iri %}<link rel="alternate" type="application/activity+json" href="{{ note_iri }}">{% endif %}
+{% endblock %}
+{% block content %}
+<article class="stack-8" data-track-blog="{{ blog.id }}" data-track-post="{{ post.id }}">
+  <header class="stack-1">
+    <h3 class="xxl"><a href="{{ post.url }}">{{ post.title }}</a></h3>
+    <p class="muted small tabular">{{ post.date }}{% if post.draft %} (초안){% endif %}</p>
+  </header>
+  <div class="prose">{{ post.content|safe }}</div>
+  {% if is_owner %}
+  <div class="row"><a class="button" href="{{ post.edit_url }}">수정</a></div>
+  {% endif %}
+</article>
+{% endblock %}

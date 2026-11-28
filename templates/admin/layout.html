@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}타이포 블루 · 관리자{% endblock %}
+{% block main %}
+<div class="owner-heading">
+  <h2>관리자</h2>
+  {{ m.nav("관리자", nav) }}
+</div>
+{% block content %}{% endblock %}
+{% endblock %}

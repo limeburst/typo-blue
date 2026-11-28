@@ -1,0 +1,20 @@
+{% extends "owner/layout.html" %}
+{% import "macros.html" as m %}
+{% block content %}
+<div class="stack-4">
+  <h3 class="xl">구독자</h3>
+  <p class="muted">구독자 {{ subscribers|length }}명{% if pending > 0 %} (확인 대기 {{ pending }}명){% endif %} · 발송 {{ total_sent }}통 · 열람률 {{ open_rate }}%</p>
+  {% if subscribers %}
+  <ul class="plain stack-2">
+    {% for s in subscribers %}
+    <li class="break-all">
+      <span class="semibold">{{ s.email }}</span>
+      <p class="muted xs tabular">{{ s.since }} 구독 · 발송 {{ s.sent }} · 열람 {{ s.opened }}{% if s.failed > 0 %}<span class="red"> · 실패 {{ s.failed }}</span>{% endif %}{% if s.last_sent %} · 마지막 발송 {{ s.last_sent }}{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>아직 구독자가 없습니다.</p>
+  {% endif %}
+</div>
+{% endblock %}

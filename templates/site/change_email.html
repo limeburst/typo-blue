@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}이메일 변경 · 타이포 블루{% endblock %}
+{% block main %}
+<div class="stack-4">
+  <h3 class="lg">이메일 변경</h3>
+  {{ m.notice(error, notice) }}
+  {% if challenge_id %}
+  <form class="form" method="post" action="/account/change-email/verify">
+    <input type="email" class="field" value="{{ email }}" aria-label="새 이메일 주소" disabled>
+    <input type="hidden" name="email" value="{{ email }}">
+    <input type="hidden" name="challenge_id" value="{{ challenge_id }}">
+    <input type="text" name="code" class="field" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="인증 코드" placeholder="인증 코드 입력" required autofocus>
+    <button type="submit" class="button">이메일 변경 코드 인증</button>
+  </form>
+  {% else %}
+  <form class="form" method="post" action="/account/change-email">
+    <input type="email" name="email" class="field" autocomplete="email" value="{{ email or '' }}" aria-label="새 이메일 주소" placeholder="새 이메일 주소" required autofocus>
+    <button type="submit" class="button">이메일 변경 코드 보내기</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
+{% block footer %}{{ m.site_footer() }}{% endblock %}

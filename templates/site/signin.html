@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}로그인 · 타이포 블루{% endblock %}
+{% block main %}
+<div class="stack-4">
+  {{ m.notice(error, notice) }}
+  {% if challenge_id %}
+  <form class="form" method="post" action="/auth/signin/verify">
+    <input type="email" class="field" aria-label="이메일 주소" value="{{ email }}" disabled>
+    <input type="hidden" name="email" value="{{ email }}">
+    <input type="hidden" name="challenge_id" value="{{ challenge_id }}">
+    <input type="text" name="code" class="field" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="인증 코드" placeholder="인증 코드 입력" required autofocus>
+    <button type="submit" class="button">로그인 코드 인증</button>
+  </form>
+  <p class="small"><a class="blue" href="/auth/signin">다른 이메일로 로그인</a></p>
+  {% else %}
+  <form class="form" method="post" action="/auth/signin">
+    <input type="email" id="username" name="username" class="field" autocomplete="username" aria-label="이메일 주소" placeholder="이메일 주소" value="{{ email or '' }}" required>
+    {# Always there, so that password managers fill it with the address. #}
+    <input type="password" id="password" name="password" class="field" autocomplete="current-password" aria-label="비밀번호" placeholder="비밀번호">
+    <button type="submit" class="button">로그인</button>
+    <p class="muted small">비밀번호가 없으면 비워 두세요. 이메일로 로그인 코드를 보내 드립니다.</p>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
+{% block footer %}{{ m.site_footer() }}{% endblock %}

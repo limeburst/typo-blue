@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}계정 삭제 · 타이포 블루{% endblock %}
+{% block main %}
+<div class="stack-4">
+  <h3 class="lg">계정 삭제</h3>
+  {{ m.notice(error, notice) }}
+  <p class="red">이 작업은 되돌릴 수 없습니다.</p>
+  <div>
+    <p>계정 삭제 시 다음 데이터가 모두 삭제됩니다:</p>
+    <ul class="bullets muted">
+      <li>모든 블로그</li>
+      <li>모든 블로그 글</li>
+      <li>메일링 리스트 구독자</li>
+      <li>계정 정보</li>
+    </ul>
+  </div>
+  {% if challenge_id %}
+  <form class="form" method="post" action="/account/delete/confirm" data-confirm="계정을 영구적으로 삭제할까요?">
+    <input type="hidden" name="challenge_id" value="{{ challenge_id }}">
+    <label for="code">이메일로 발송된 6자리 인증 코드를 입력해주세요.</label>
+    <input type="text" id="code" name="code" class="field" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="인증 코드" required autofocus>
+    <button type="submit" class="button danger">계정 영구 삭제</button>
+  </form>
+  {% else %}
+  <form method="post" action="/account/delete">
+    <button type="submit" class="button danger">이메일 인증 시작</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
+{% block footer %}{{ m.site_footer() }}{% endblock %}

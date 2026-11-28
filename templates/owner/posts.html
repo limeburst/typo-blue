@@ -1,0 +1,26 @@
+{% extends "owner/layout.html" %}
+{% import "macros.html" as m %}
+{% macro post_list(name, posts) %}
+<section class="stack-2">
+  <h3 class="xl">{{ name }}</h3>
+  {% if posts %}
+  <ul class="plain stack-2">
+    {% for post in posts %}
+    <li>
+      <a href="{{ post.edit_url }}" class="semibold">{{ post.title }}</a>
+      <p class="muted xs tabular">{{ post.date }}{% if post.email_sent %} · 이메일 발송됨{% endif %} · <a href="{{ post.url }}" target="_blank" class="underline">보기</a></p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">아직 글이 없습니다.</p>
+  {% endif %}
+</section>
+{% endmacro %}
+{% block content %}
+<div class="stack-8">
+  {{ post_list("임시 저장된 글 목록", drafts) }}
+  {{ post_list("발행된 글 목록", published) }}
+  <div><a class="button" href="/@{{ blog.slug }}/posts/new">새 글 쓰기</a></div>
+</div>
+{% endblock %}

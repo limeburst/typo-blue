@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block title %}내 계정 · 타이포 블루{% endblock %}
+{% block main %}
+<div class="stack-8">
+  <section class="stack-4">
+    <h3 class="lg">계정 정보</h3>
+    <div>
+      <p>이메일 주소: {{ email }}</p>
+      <p>가입일: {{ joined }}</p>
+    </div>
+    <div class="row">
+      <a class="button" href="/account/change-email">이메일 변경</a>
+      <a class="button" href="/account/set-password">비밀번호 설정</a>
+    </div>
+  </section>
+  <section class="stack-4">
+    <h3 class="lg">내 블로그</h3>
+    {% for blog in blogs %}
+    <div class="between">
+      <div>
+        <a href="/@{{ blog.slug }}" class="bold">@{{ blog.slug }}{% if blog.name %} ({{ blog.name }}){% endif %}</a>
+        <p class="muted">개설일: {{ blog.created }}</p>
+        <p class="muted">글 수: {{ blog.published }}개 (임시저장 {{ blog.drafts }}개)</p>
+      </div>
+      <a class="button" href="/@{{ blog.slug }}/posts">블로그 관리</a>
+    </div>
+    {% else %}
+    <a class="button" href="/blogs/new">블로그 만들기</a>
+    {% endfor %}
+  </section>
+  <section class="stack-2">
+    <h3 class="lg">계정 삭제</h3>
+    <p class="muted">모든 블로그와 글, 구독자가 함께 삭제됩니다.</p>
+    <a class="button danger" href="/account/delete">계정 삭제</a>
+  </section>
+</div>
+{% endblock %}
+{% block footer %}{{ m.site_footer() }}{% endblock %}

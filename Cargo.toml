@@ -1,0 +1,36 @@
+[package]
+name = "typo-blue"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ammonia = "4.2.5"
+anyhow = "1.0.105"
+argon2 = "0.5"
+axum = "0.8"
+axum-extra = { version = "0.12.6", features = ["cookie"] }
+base64 = "0.23.1"
+chrono = { version = "0.4.45", features = ["serde"] }
+data-encoding = "2.11.1"
+getrandom = "0.3"
+hex = "0.4.3"
+html-escape = "0.3.1"
+minijinja = { version = "3", features = ["json", "serde"] }
+ojak = { git = "https://github.com/eunha-space/ojak.git", rev = "b59be98c4c220cdcb1026c8721083747d4e746fa", version = "0.1.0" }
+ojak-axum = { git = "https://github.com/eunha-space/ojak.git", rev = "b59be98c4c220cdcb1026c8721083747d4e746fa", version = "0.1.0" }
+ojak-postgres = { git = "https://github.com/eunha-space/ojak.git", rev = "b59be98c4c220cdcb1026c8721083747d4e746fa", version = "0.1.0" }
+ojak-vocab = { git = "https://github.com/eunha-space/ojak.git", rev = "b59be98c4c220cdcb1026c8721083747d4e746fa", version = "0.1.0" }
+percent-encoding = "2.3.2"
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls", "form", "query"] }
+rsa = { version = "0.9", features = ["sha2"] }
+rusty-s3 = "0.12.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.2"
+sqlx = { version = "0.9", default-features = false, features = ["postgres", "runtime-tokio", "uuid", "chrono", "json", "macros", "migrate"] }
+time = "0.3"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "signal", "time", "sync"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+url = "2.5.9"
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
