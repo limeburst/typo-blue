@@ -48,6 +48,8 @@ pub struct App {
     pub fetcher: Arc<Fetcher>,
     pub deliverer: Deliverer<PostgresQueue, Senders>,
     pub inbox_queue: SharedQueue,
+    /// The instance actor's key, which signs fetches of other servers' keys.
+    pub instance_key: federation::instance::InstanceKey,
     pub federation: Federation<AppState>,
 }
 
@@ -78,6 +80,7 @@ impl App {
         let fetcher = Arc::new(Fetcher::new(client.clone(), Scheme::DraftCavage));
         let kv = ojak_postgres::PostgresKvStore::with_table(db.clone(), "ojak_kv")
             .map_err(|error| anyhow::anyhow!("{error}"))?;
+        let instance_key = federation::instance::InstanceKey::load(&db).await?;
         let federation = federation::federation(config.federation_origin(), fetcher.clone(), kv)?;
         let deliverer = Deliverer::new(
             PostgresQueue::with_table(db.clone(), "ojak_delivery")
@@ -108,6 +111,7 @@ impl App {
             fetcher,
             deliverer,
             inbox_queue,
+            instance_key,
             federation,
         }))
     }

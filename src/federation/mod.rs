@@ -12,6 +12,7 @@
 
 pub mod actors;
 pub mod inbox;
+pub mod instance;
 pub mod keys;
 pub mod outbox;
 
@@ -162,7 +163,16 @@ pub fn federation(
         .actor(LEGACY_BLOG, "/ap/users/{identifier}", |ctx, slug| {
             person(ctx, LEGACY_BLOG, slug)
         })
+        .actor(instance::INSTANCE, instance::PATH, |ctx, _: String| {
+            instance_actor(ctx)
+        })
         .key_pairs(|ctx: Context<AppState>, actor: ActorRef| async move {
+            if actor.kind == instance::INSTANCE {
+                return Ok(vec![PublicKey::Rsa {
+                    id: ctx.key_id(instance::INSTANCE, "").to_string(),
+                    pem: ctx.data().instance_key.public_pem.clone(),
+                }]);
+            }
             let Some((_, local)) = resolve(&ctx, actor.kind, &actor.identifier).await? else {
                 return Ok::<_, Error>(Vec::new());
             };
@@ -254,13 +264,40 @@ pub fn federation(
             fetcher,
             kv,
             Duration::from_secs(60 * 60),
-            |_ctx: Context<AppState>| async move { Ok::<_, Error>(None) },
+            // Fetches of other servers' keys, to check their signatures, are
+            // signed as the instance actor, for servers in secure mode.
+            |ctx: Context<AppState>| async move {
+                Ok::<_, Error>(Some(SenderKey {
+                    key_id: ctx.key_id(instance::INSTANCE, "").to_string(),
+                    private_key: ctx.data().instance_key.private.clone(),
+                }))
+            },
         )
         .inbox_queue(|app: &AppState| Some(app.inbox_queue.clone()))
         .read_inbox_as_written()
         .on_any(inbox::dispatch)
         .on_error(|error| tracing::warn!("ActivityPub: {error}"))
         .build()
+}
+
+/// The instance actor (instance.rs), as an `Application`.
+async fn instance_actor(ctx: Context<AppState>) -> Result<Found<Value>, Error> {
+    let app = ctx.data();
+    let mut actor = json!({
+        "id": ctx.actor_uri(instance::INSTANCE, "").as_str(),
+        "type": "Application",
+        "preferredUsername": app.config.domain,
+        "name": "타이포 블루",
+        "url": app.config.url("/"),
+        "inbox": ctx.shared_inbox_uri().as_str(),
+        "endpoints": {"sharedInbox": ctx.shared_inbox_uri().as_str()},
+        "manuallyApprovesFollowers": true,
+    });
+    let keys = ctx
+        .actor_keys(&ActorRef::new(instance::INSTANCE, String::new()))
+        .await?;
+    with_keys(&mut actor, &keys);
+    Ok(Found::Found(actor))
 }
 
 /// A blog's actor, as a `Person`.
