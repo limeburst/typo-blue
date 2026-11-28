@@ -42,8 +42,8 @@ cargo run             # http://localhost:3000
 ### 환경 변수
 
 `.env.sample`에 모두 설명되어 있습니다. Next.js 시절의 `NEXT_PUBLIC_URL`,
-`NEXT_PUBLIC_DOMAIN`, `NEXT_PUBLIC_R2_PUBLIC_URL`도 그대로 읽으므로 기존
-서버의 `.env`를 바꾸지 않아도 됩니다.
+`NEXT_PUBLIC_DOMAIN`, `NEXT_PUBLIC_R2_PUBLIC_URL`은 각각 `SITE_URL`,
+`SITE_DOMAIN`, `R2_PUBLIC_URL`이 되었습니다.
 
 ## 프로젝트 구조
 

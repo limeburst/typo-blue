@@ -1,9 +1,5 @@
-//! How the server is set up: environment variables, read once at start-up.
-//!
-//! The names are the ones the Next.js app used, so a server's existing
-//! `.env` keeps working. The `NEXT_PUBLIC_` ones are no longer compiled into
-//! anything; they are read at run time like the rest, and each has a plainer
-//! name that is preferred when set.
+//! How the server is set up: environment variables, read once at start-up
+//! (.env.sample).
 
 use anyhow::{Context as _, anyhow};
 use std::env;
@@ -62,14 +58,14 @@ fn var(names: &[&str]) -> Option<String> {
 
 impl Config {
     pub fn from_env() -> anyhow::Result<Self> {
-        let site_url: Url = var(&["SITE_URL", "NEXT_PUBLIC_URL"])
-            .ok_or_else(|| anyhow!("set SITE_URL (or NEXT_PUBLIC_URL) to where the site is"))?
+        let site_url: Url = var(&["SITE_URL"])
+            .ok_or_else(|| anyhow!("set SITE_URL to where the site is"))?
             .parse()
             .context("SITE_URL is not a URL")?;
-        let domain = var(&["SITE_DOMAIN", "NEXT_PUBLIC_DOMAIN"])
+        let domain = var(&["SITE_DOMAIN"])
             .or_else(|| site_url.host_str().map(str::to_owned))
-            .ok_or_else(|| anyhow!("set SITE_DOMAIN (or NEXT_PUBLIC_DOMAIN)"))?;
-        let r2_public_url = var(&["R2_PUBLIC_URL", "NEXT_PUBLIC_R2_PUBLIC_URL"])
+            .ok_or_else(|| anyhow!("set SITE_DOMAIN"))?;
+        let r2_public_url = var(&["R2_PUBLIC_URL"])
             .unwrap_or_default()
             .trim_end_matches('/')
             .to_owned();
