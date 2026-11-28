@@ -52,7 +52,7 @@ src/
   main.rs          serve, migrate 명령
   config.rs        환경 변수
   auth.rs          세션, 비밀번호, 로그인 코드
-  migrate.rs       sqlx 마이그레이터, drizzle로 마이그레이션한 DB 이어받기
+  migrate.rs       sqlx 마이그레이터
   email.rs         이메일 큐와 Cloudflare Email Service
   federation/      ojak 설정: 액터, 수신함, 발신
   web/             페이지와 API
@@ -86,14 +86,10 @@ cd editor && pnpm install && pnpm run check && pnpm run build
 
 ### 마이그레이션
 
-sqlx 마이그레이터를 씁니다. `migrations/0031_이름.sql`처럼 다음 번호로 파일을
+sqlx 마이그레이터를 씁니다. `migrations/0032_이름.sql`처럼 다음 번호로 파일을
 추가하면 (`sqlx migrate add 이름`도 됩니다) 바이너리에 들어가고
 `typo-blue migrate`가 적용합니다. 이미 적용된 파일은 고치지 않습니다.
 `_sqlx_migrations`가 파일의 체크섬을 기록합니다.
-
-Next.js 앱이 drizzle로 마이그레이션한 데이터베이스는 처음 실행할 때 drizzle이
-적용한 마이그레이션을 `_sqlx_migrations`에 적용된 것으로 기록하고 이어서
-진행합니다.
 
 ### ActivityPub 액터 ID
 
