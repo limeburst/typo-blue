@@ -6,7 +6,7 @@ edition = "2024"
 [dependencies]
 ammonia = "4.2.5"
 anyhow = "1.0.105"
-argon2 = "0.5"
+argon2 = "0.6"
 axum = "0.8"
 axum-extra = { version = "0.12.6", features = ["cookie"] }
 base64 = "0.23.1"
