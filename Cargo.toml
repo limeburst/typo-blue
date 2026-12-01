@@ -12,7 +12,7 @@ axum-extra = { version = "0.12.6", features = ["cookie"] }
 base64 = "0.23.1"
 chrono = { version = "0.4.45", features = ["serde"] }
 data-encoding = "2.11.1"
-getrandom = "0.3"
+getrandom = "0.4"
 hex = "0.4.3"
 html-escape = "0.3.1"
 minijinja = { version = "3", features = ["json", "serde"] }
