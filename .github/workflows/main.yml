@@ -69,7 +69,7 @@ jobs:
         brew install --quiet postgresql@18
         TYPO_TEST_PG_BIN="$(brew --prefix postgresql@18)/bin" \
           scripts/smoke-test-native.sh "$RUNNER_TEMP/typo-blue.tar.gz"
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       with:
         name: typo-blue-native
         path: ${{ runner.temp }}/typo-blue.tar.gz
