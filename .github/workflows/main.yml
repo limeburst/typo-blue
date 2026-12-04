@@ -30,7 +30,7 @@ jobs:
     - run: cargo test --locked
     # The editor bundle is checked in, as the server embeds it; it has to be
     # the one its source builds.
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v6
       with:
         node-version: 24
     - name: Rebuild the editor bundle
