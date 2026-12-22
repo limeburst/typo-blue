@@ -9,7 +9,7 @@
 #   scripts/smoke-test-native.sh /tmp/typo-blue.tar.gz
 #
 # PostgreSQL is a throwaway cluster on a free loopback port, from the server
-# binaries in $TYPO_TEST_PG_BIN (by default Homebrew's postgresql@18, which
+# binaries in $TYPO_TEST_PG_BIN (by default Homebrew's postgresql@19, which
 # the server runs). Everything it starts is stopped, and everything it writes
 # removed, on exit.
 set -euo pipefail
@@ -19,7 +19,7 @@ if [[ $# -ne 1 ]]; then
   exit 2
 fi
 tarball=$1
-pg_bin=${TYPO_TEST_PG_BIN:-/opt/homebrew/opt/postgresql@18/bin}
+pg_bin=${TYPO_TEST_PG_BIN:-/opt/homebrew/opt/postgresql@19/bin}
 
 work=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/typo-blue-smoke.XXXXXX")
 server=

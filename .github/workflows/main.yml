@@ -66,8 +66,8 @@ jobs:
     # The major version the server runs.
     - name: Smoke-test the release
       run: |
-        brew install --quiet postgresql@18
-        TYPO_TEST_PG_BIN="$(brew --prefix postgresql@18)/bin" \
+        brew install --quiet postgresql@19
+        TYPO_TEST_PG_BIN="$(brew --prefix postgresql@19)/bin" \
           scripts/smoke-test-native.sh "$RUNNER_TEMP/typo-blue.tar.gz"
     - uses: actions/upload-artifact@v4
       with:
