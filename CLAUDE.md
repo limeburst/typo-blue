@@ -11,7 +11,12 @@ Templates, `static/` and `migrations/` are compiled into the binary.
   `sqlx::migrate!`: a new one takes the number after the highest there, as
   `migrations/0033_name.sql` follows `0032_instance_key.sql`.
   Never edit an applied one; `_sqlx_migrations` records its checksum.
+  They run with the previous release still serving. Put the line
+  `-- deploy: downtime` in one that release cannot run with (a column or
+  table it uses dropped, renamed or made stricter), and the deploy stops it
+  first.
 - New ActivityPub actors are `/ap/actors/{uuid}`; actors made by the old
   Fedify app keep `/ap/users/{slug}`. `actor.iri` is the IRI an actor is
   served at; never derive it.
-- Deploys are from ~/Git/infra, not this repository.
+- A push to `main` deploys itself once CI passes, migrations included; how is
+  in ~/Git/infra, not this repository.
